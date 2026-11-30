@@ -36,6 +36,7 @@ def tokeni(tekst):
 
 def mali_primjer():
     """Vraća (A, riječi, dokumenti); A[i, j] = broj pojavljivanja riječi i u naslovu j."""
+
     A = np.array([[tokeni(t).count(r.lower()) for t in NASLOVI_MALI.values()] for r in RIJECI_MALI], dtype=float)
     return A, list(RIJECI_MALI), list(NASLOVI_MALI)
 
@@ -70,6 +71,7 @@ IMENA_YAHOO = list(RUBRIKE_YAHOO.values())
 
 def ucitaj_yahoo(mapa=MAPA_PODATAKA / "yahoo_k5"):
     """Vraća (A, klase, rječnik); A je rijetka matrica riječi × dokumenti, kao u radu."""
+
     mapa.mkdir(parents=True, exist_ok=True)
     for ime, url in IZVORI_YAHOO.items():
         if not (mapa / ime).exists():
@@ -96,6 +98,7 @@ IMENA_BBC = ["business", "entertainment", "politics", "sport", "tech"]
 
 def ucitaj_bbc(mapa=MAPA_PODATAKA / "bbc", min_df=0.002, max_df=0.15):
     """Vraća (A, klase, rječnik); uklanja duplikate, stop-riječi te prerijetke i preučestale riječi."""
+
     mapa.mkdir(parents=True, exist_ok=True)
     if not (mapa / "bbc-text.csv").exists():
         print("preuzimam", URL_BBC)
@@ -112,4 +115,5 @@ def ucitaj_bbc(mapa=MAPA_PODATAKA / "bbc", min_df=0.002, max_df=0.15):
     neprazni = X.getnnz(axis=1) > 0
     A = sp.csr_matrix(X[neprazni].T, dtype=float)        # riječi × dokumenti
     klase = bbc.category.to_numpy()[neprazni]
+    
     return A, klase, vek.get_feature_names_out()

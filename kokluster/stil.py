@@ -15,6 +15,7 @@ _prikazi = False
 
 def postavi_stil(prikazi=False):
     """Postavlja stil grafova; ako je prikazi=True, slike se uz spremanje i prikazuju u prozoru."""
+
     global _prikazi
     _prikazi = prikazi
     plt.rcParams.update({
@@ -31,6 +32,7 @@ def postavi_stil(prikazi=False):
 
 def spremi(fig, ime):
     """Sprema sliku u mapu `slike` (i prikazuje je ako je tako postavljeno u postavi_stil)."""
+    
     MAPA_SLIKA.mkdir(exist_ok=True)
     putanja = MAPA_SLIKA / f"{ime}.png"
     fig.savefig(putanja, bbox_inches="tight")
