@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Nije dio seminara
+cc-marketplace-skills.zip
+
+# Dhillonov rad (ACM copyright, ne smije se javno objaviti)
+main_CoClusteringBipartiteSocetralGraphPart.pdf
