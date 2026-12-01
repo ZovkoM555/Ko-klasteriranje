@@ -1,6 +1,6 @@
 # Ko-klasteriranje dokumenata i riječi
 
-Kod uz seminarski rad [ko_klasteriranje.pdf](ko_klasteriranje.pdf) (Emil Baltić Hrsan, Marko Cindrić, Marko Ćiril Zovko).
+Kod uz seminarski rad [Ko_klasteriranje_seminar.pdf](Ko_klasteriranje_seminar.pdf) (Emil Baltić Hrsan, Marko Cindrić, Marko Ćiril Zovko).
 
 Projekt implementira metodu iz rada
 
